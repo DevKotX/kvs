@@ -3,3 +3,8 @@
 __pycache__/*
 *.py[cod]
 *.pyc
+
+# Log Files
+!**/logcat/.gitkeep
+**/logcat/*
+*.log

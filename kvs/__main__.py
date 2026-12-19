@@ -1,3 +1,4 @@
+# Copyright (c) 2026 DevKotX
 """Libraries"""
 import sys
 import pkgutil
