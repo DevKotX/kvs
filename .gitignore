@@ -4,6 +4,9 @@ __pycache__/*
 *.py[cod]
 *.pyc
 
+# Environment Files
+.environment
+
 # Log Files
 !**/logcat/.gitkeep
 **/logcat/*

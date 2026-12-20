@@ -1,0 +1,17 @@
+# Code Files
+*.ksm text eol=lf
+*.py text eol=lf
+
+# Data Files
+*.csv text eol=lf
+*.ini text eol=lf
+
+# Bin Files
+*.zip binrary
+
+# Doc Files
+*.md text eol=lf
+
+# Build Files
+MANIFEST.in text eol=lf
+pyporject.toml text eol=lf
