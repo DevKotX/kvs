@@ -3,6 +3,10 @@
 kvs is the command-line tool for KvSide development. It scaffolds new projects,
  builds them, and manages their packages and dependencies, all from a single interface
 
+kvs is part of the **openKDK** project. It serves as the main command-line interface for working with KvSide projects, from creating a new project to building it into a bundle and managing its dependencies.
+
+For more information about the project, visit the [openKDK](https://github.com/DevKotX/openKDK) repository.
+
 ## kvs commands
 
 `Usage: kvs <command> [options]`
@@ -50,4 +54,4 @@ kvs is the command-line tool for KvSide development. It scaffolds new projects,
 
 [![WebSide](https://img.shields.io/badge/WebSide-FFFFFF?style=for-the-badge)](https://devkotx.github.io)
 [![Github](https://img.shields.io/badge/Github-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DevKotX)
-[![Github-Repo](https://img.shields.io/badge/Github--Repo-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DevKotX/MXPF)
+[![Github-Repo](https://img.shields.io/badge/Github--Repo-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DevKotX/kvs)
