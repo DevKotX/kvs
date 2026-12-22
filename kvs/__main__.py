@@ -5,45 +5,53 @@ import pkgutil
 import argparse
 import importlib
 # kvs module
-from kvs import commands
+from kvs import commands, __version__
+from kvs.modules.console import Console
+from kvs.modules.config import Config, CsvList
 
 """Main Code"""
 class Main:
     def __init__(self):
-        self.parser = argparse.ArgumentParser(description="KvSide Command Line Interface")
+        Config.load()
+
+        self.parser = argparse.ArgumentParser(description="KvSide Command Line Interface", add_help=False)
+        self.parser.add_argument("-h", "--help", action="store_true")
+        self.parser.add_argument("-V", "--version", action="store_true")   
         self.subparsers = self.parser.add_subparsers(title="Commands", dest="command")
         self.parser.error = self.show_error
         self.__link_commands()
     def run(self):
-        args = self.parser.parse_args()
-        print(args, args.command, sep="\n")
         try:
-            if not args.command:
-                print(True)
-                return 1
+            args = self.parser.parse_args()
+            if args.version: return self.show_version()
+            if args.help or not args.command: return self.show_help()
             return args.handler(args)
         except KeyboardInterrupt: return 130
     def show_help(self):
-        pass
+        return importlib.import_module("kvs.commands.help").main()
     def show_error(self, message):
-        pass
+        Console.error(f"kvs: error: {message}")
+        Console.error("Run 'kvs help' to see the available commands.", color=None)
+        sys.exit(2)
     def show_version(self):
-        pass
+        Console.write(f"kvs {__version__}")
+        return 0
     def __load_commands(self):
-        commands = self.__load_commands()
-        for command_name, command_module in commands.items():
-            parser = self.subparsers.add_parser(command_name)
-            if hasattr(command_module, "link"):
-                command_module.link(parser)
-            parser.set_defaults(handler=command_module.main)
-    def __link_commands(self):
-        loaded_commands = {}
-        for _, module_name, is_pkg in pkgutil.iter_modules(commands.__path__):
-            if is_pkg or module_name.startswith("_"):
+        loaded = {}
+        for _, name, is_pkg in pkgutil.iter_modules(commands.__path__):
+            if is_pkg or name.startswith("_"):
                 continue
-            module = importlib.import_module(f"kvs.commands.{module_name}")
-            if hasattr(module, "main"): loaded_commands[module_name.replace("_", "-")] = module
-        return loaded_commands
+            module = importlib.import_module(f"kvs.commands.{name}")
+            if hasattr(module, "main"):
+                loaded[name.replace("_", "-")] = module
+        return loaded
+
+    def __link_commands(self):
+        for name, module in self.__load_commands().items():
+            parser = self.subparsers.add_parser(name)
+            if hasattr(module, "link"):
+                module.link(parser)
+            parser.set_defaults(handler=module.main)
 
 """Run Code"""
 if __name__ == "__main__":
