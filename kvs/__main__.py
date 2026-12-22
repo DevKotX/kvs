@@ -7,13 +7,10 @@ import importlib
 # kvs module
 from kvs import commands, __version__
 from kvs.modules.console import Console
-from kvs.modules.config import Config, CsvList
 
 """Main Code"""
 class Main:
     def __init__(self):
-        Config.load()
-
         self.parser = argparse.ArgumentParser(description="KvSide Command Line Interface", add_help=False)
         self.parser.add_argument("-h", "--help", action="store_true")
         self.parser.add_argument("-V", "--version", action="store_true")   
@@ -54,5 +51,8 @@ class Main:
             parser.set_defaults(handler=module.main)
 
 """Run Code"""
+def main():
+    return Main().run()
+
 if __name__ == "__main__":
-    sys.exit(Main().run())
+    sys.exit(main())

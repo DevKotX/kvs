@@ -26,7 +26,7 @@ class Console:
         sys.stdout.write(end)
     @classmethod
     def error(cls, *texts, timeout=0, delay=0, color="red", end="\n"):
-        cls.write(*texts, timeout=timeout, delay=delay, color=color, end=end)
+        cls.write(*texts, timeout=timeout, delay=delay, color=color,file=sys.stderr , end=end)
     @classmethod
     def enter(cls, text, timeout=0, delay=0, color=None, passwd=False):
         cls.write(text, timeout=timeout, delay=delay, color=color, end="")

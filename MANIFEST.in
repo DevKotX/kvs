@@ -1,0 +1,3 @@
+include README.md LICENSE
+recursive-include kvs/data *
+global-exclude __pycache__ *.py[cod] *.log

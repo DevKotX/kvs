@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kvs"
+dynamic = ["version"]
+description = "Command-line tool for creating, building and managing KvSide projects"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "DevKotX" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/DevKotX/kvs"
+
+[project.scripts]
+kvs = "kvs.__main__:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["kvs*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "kvs.__version__" }
