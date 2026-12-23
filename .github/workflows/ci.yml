@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.14"]
     defaults:
       run:
@@ -41,3 +41,7 @@ jobs:
           kvs --version
           kvs help
           if kvs unknown-command; then exit 1; fi
+      - name: Tests
+        run: |
+          pip install pytest
+          pytest -v

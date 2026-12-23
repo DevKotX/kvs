@@ -8,6 +8,12 @@ user_root = Path.home() / ".kvs"
 logger_folder = user_root / "logcat"
 bundles_folder = user_root / "bundles"
 packages_folder = user_root / "packages"
+
+pkg_bin_folder = package_data / "bin"
+pkg_data_folder = package_data / "data"
+pkg_share_folder = package_data / "share"
+pkg_source_folder = package_data / "source"
+
 config_file = user_root / "config.ini"
 devices_file = user_root / "devices.csv"
 projects_file = user_root / "projects.csv"
