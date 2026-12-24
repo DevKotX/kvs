@@ -1,6 +1,4 @@
 """Libraries"""
-from kvs.modules.config import Config
-from kvs.modules.console import Console
 
 """Functions"""
 def link(parser):

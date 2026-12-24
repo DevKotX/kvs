@@ -16,7 +16,7 @@ class Console:
     }
     __RESET = "\033[0m"
     @classmethod
-    def write(cls, *texts, timeout=0, delay=0, color=None,file=sys.stdout , end="\n"):
+    def write(cls, *texts, timeout=0, delay=0, color=None, file=sys.stdout, end="\n"):
         time.sleep(timeout)
         for text in texts:
             for char in str(text):
@@ -26,7 +26,7 @@ class Console:
         sys.stdout.write(end)
     @classmethod
     def error(cls, *texts, timeout=0, delay=0, color="red", end="\n"):
-        cls.write(*texts, timeout=timeout, delay=delay, color=color,file=sys.stderr , end=end)
+        cls.write(*texts, timeout=timeout, delay=delay, color=color, file=sys.stderr, end=end)
     @classmethod
     def enter(cls, text, timeout=0, delay=0, color=None, passwd=False):
         cls.write(text, timeout=timeout, delay=delay, color=color, end="")

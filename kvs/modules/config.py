@@ -2,7 +2,7 @@
 """Libraries"""
 from pathlib import Path
 from configparser import ConfigParser
-from kvs.modules.filesvar import config_file, devices_file, projects_file
+from kvs.modules.filesvar import config_file
 
 """Classes"""
 class Config:
@@ -20,6 +20,3 @@ class Config:
     @classmethod
     def get(cls, section, key, default=None):
         return cls.data.get(section, key, fallback=default)
-
-class CsvList:
-    pass
