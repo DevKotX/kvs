@@ -28,7 +28,7 @@ class Main:
         return importlib.import_module("kvs.commands.help").main()
     def show_error(self, message):
         Console.error(f"kvs: error: {message}")
-        Console.error("Run 'kvs help' to see the available commands.", color=None)
+        Console.error("Run 'kvs help' to see the available commands.")
         sys.exit(2)
     def show_version(self):
         Console.write(f"kvs {__version__}")

@@ -4,7 +4,7 @@ from kvs.modules.console import Console
 
 """Functions"""
 def main(args=None):
-    Console.write("----------List of commands----------", color="cyan")
+    Console.write("----------Commands List----------", color="cyan")
     Console.write("")
     Console.write("Usage: kvs <command> [options]", color="green")
     Console.write("")
@@ -20,10 +20,10 @@ def main(args=None):
     Console.write("")
     Console.write("Installation Commands: ", color="green")
     Console.write("    - show:      Show the installation information")
-    Console.write("    - clean:     Clean the installation information")
-    Console.write("    - share:     Share the installation information")
+    Console.write("    - clean:     Clean the installation dependency")
+    Console.write("    - share:     Share the installation dependency")
     Console.write("    - search:    Search for a specific dependency")
-    Console.write("    - receive:   Receive the installation information")
+    Console.write("    - receive:   Receive the installation dependency")
     Console.write("    - install:   Install the plugin dependencies")
     Console.write("    - include:   Include the plugin dependencies")
     Console.write("    - extract:   Extract the plugin dependencies")
@@ -37,6 +37,7 @@ def main(args=None):
     Console.write("    - task:    Run a project task")
     Console.write("    - link:    Link with other device using kdl link tool")
     Console.write("    - unlink:  Unlink with other device using kdl link tool")
+    Console.write("    - device:  List all the available devices")
     Console.write("    - config:  Edit KvSide configuration file")
     Console.write("    - version: Show the current version of KvSide")
 

@@ -30,6 +30,10 @@ class ProjectsList:
         cls.data.append({"id": new_id, "name": name, "type": type, "path": str(path)})
         return new_id
     @classmethod
+    def get(cls, id):
+        row = cls.find(id)
+        return row if row else {}
+    @classmethod
     def rename(cls, id, name):
         row = cls.find(id)
         if row: row.update({"name": name})

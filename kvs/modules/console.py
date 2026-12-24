@@ -2,6 +2,7 @@
 """Libraries"""
 import sys, time
 import getpass as gp
+import warnings as warn
 
 """Main Class"""
 class Console:
@@ -25,8 +26,35 @@ class Console:
                 time.sleep(delay)
         sys.stdout.write(end)
     @classmethod
-    def error(cls, *texts, timeout=0, delay=0, color="red", end="\n"):
-        cls.write(*texts, timeout=timeout, delay=delay, color=color, file=sys.stderr, end=end)
+    def warn(cls, text):
+        warn.showwarning = cls.plain_warning
+        warn.warn(cls.colorize(text, "yellow"))
+    @classmethod
+    def error(cls, text):
+        cls.write(text, color="red", file=sys.stderr)
+    @classmethod
+    def table(cls, tbl):
+        if not tbl: return
+        headers = list(dict.fromkeys(key for row in tbl for key in row.keys()))
+
+        widths = []
+        for h in headers:
+            values = [str(row.get(h) or "-") for row in tbl]
+            widths.append(max(len(str(h)), *(len(v) for v in values)) + 2)
+
+        def format_row(values):
+            return "| " + " | ".join(f"{val:<{w}}" for val, w in zip(values, widths)) + " |"
+
+        separator = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
+
+        cls.write(separator)
+        cls.write(format_row(headers))
+        cls.write(separator)
+
+        for row in tbl:
+            values = [str(row.get(h) or fillvalue) for h in headers]
+            cls.write(format_row(row))
+        cls.write(separator)
     @classmethod
     def enter(cls, text, timeout=0, delay=0, color=None, passwd=False):
         cls.write(text, timeout=timeout, delay=delay, color=color, end="")
@@ -38,3 +66,7 @@ class Console:
         if color in cls.__COLORS:
             return f"{cls.__COLORS[color]}{text}{cls.__RESET}"
         return text
+    @staticmethod
+    def plain_warning(message, category, filename, lineno, file=None, line=None):
+        target = file if file is not None else __import__("sys").stderr
+        target.write(f"Warning: {message}\n")
