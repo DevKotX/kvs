@@ -5,7 +5,7 @@ import pkgutil
 import argparse
 import importlib
 # kvs module
-from kvs import commands, __version__
+from kvs import commands, __version__, __author__
 from kvs.modules.console import Console
 
 """Main Code"""
@@ -28,10 +28,11 @@ class Main:
         return importlib.import_module("kvs.commands.help").main()
     def show_error(self, message):
         Console.error(f"kvs: error: {message}")
-        Console.error("Run 'kvs help' to see the available commands.", color=None)
+        Console.error("Run 'kvs help' to see the available commands.")
         sys.exit(2)
     def show_version(self):
         Console.write(f"kvs {__version__}")
+        Console.write(f"by {__author__}")
         return 0
     def __load_commands(self):
         loaded = {}
