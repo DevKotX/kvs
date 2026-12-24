@@ -35,7 +35,7 @@ class ProjectsList:
         if row: row.update({"name": name})
         return bool(row)
     @classmethod
-    def move(cls, id, path):
+    def mv(cls, id, path):
         row = cls.find(id)
         if row: row.update({"path": path})
         return bool(row)
