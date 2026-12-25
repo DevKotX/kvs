@@ -52,7 +52,7 @@ class Console:
         cls.write(separator)
 
         for row in tbl:
-            values = [str(row.get(h) or fillvalue) for h in headers]
+            values = [str(row.get(h) or "-") for h in headers]
             cls.write(format_row(row))
         cls.write(separator)
     @classmethod

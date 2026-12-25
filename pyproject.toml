@@ -7,11 +7,15 @@ name = "kvs"
 dynamic = ["version"]
 description = "Command-line tool for creating, building and managing KvSide projects"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "DevKotX" }]
-dependencies = []
+dependencies = [
+    "requests>=2.34,<3",
+    "textual>=8.2,<9",
+    "rich>=15"
+]
 
 [project.urls]
 Repository = "https://github.com/DevKotX/kvs"

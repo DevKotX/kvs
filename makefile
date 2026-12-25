@@ -1,42 +1,38 @@
-# إعدادات افتراضية
-PYTHON ?= python3
-VENV   := .venv
-
-# تحديد مسارات التنفيذ حسب النظام
+# kvs development tasks
 ifeq ($(OS),Windows_NT)
-	VENV_PYTHON := $(VENV)/Scripts/python.exe
-	VENV_PIP    := $(VENV)/Scripts/pip.exe
-	ACTIVATE_HINT := $(VENV)\Scripts\Activate.bat
+    PYTHON ?= python
+    VENV_PYTHON := .venv/Scripts/python.exe
 else
-	VENV_PYTHON := $(VENV)/bin/python
-	VENV_PIP    := $(VENV)/bin/pip
-	ACTIVATE_HINT := source $(VENV)/bin/activate
+    PYTHON ?= python3
+    VENV_PYTHON := .venv/bin/python
 endif
 
-.PHONY: help venv install freeze run clean reset
-.ONESHELL:
+.PHONY: help install test build run clean reset
 
 help:
+	@echo "make install          create .venv and install kvs for development"
+	@echo "make test             run the tests"
+	@echo "make build            build the wheel and sdist"
+	@echo "make clean            remove build files"
+	@echo "make reset            remove .venv and install again"
 
-venv:
-	$(PYTHON) -m venv $(VENV)
+$(VENV_PYTHON): requirements.txt pyproject.toml
+	$(PYTHON) -m venv .venv
 	$(VENV_PYTHON) -m pip install --upgrade pip
+	$(VENV_PYTHON) -m pip install -r requirements.txt
+	$(VENV_PYTHON) -c "import os; os.utime('$(VENV_PYTHON)')"
 
-install: venv
-	@if [ -f requirements.txt ]; then \
-		$(VENV_PIP) install -r requirements.txt; \
-	else \
-		echo "error"; \
-	fi
+install: $(VENV_PYTHON)
 
-freeze:
-	$(VENV_PIP) freeze > requirements.txt
+test: install
+	$(VENV_PYTHON) -m pytest -v
+
+build: install
+	$(VENV_PYTHON) -m build
 
 clean:
-ifeq ($(OS),Windows_NT)
-	@if exist $(VENV) rmdir /s /q $(VENV)
-else
-	rm -rf $(VENV)
-endif
+	$(PYTHON) -c "import shutil, glob; [shutil.rmtree(p, True) for p in ['build', 'dist', '.pytest_cache'] + glob.glob('*.egg-info')]"
 
-reset: clean install
+reset: clean
+	$(PYTHON) -c "import shutil; shutil.rmtree('.venv', True)"
+	$(MAKE) install
