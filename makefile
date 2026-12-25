@@ -7,7 +7,7 @@ else
     VENV_PYTHON := .venv/bin/python
 endif
 
-.PHONY: help install test build run clean reset
+.PHONY: help install test build clean reset
 
 help:
 	@echo "make install          create .venv and install kvs for development"
@@ -17,7 +17,7 @@ help:
 	@echo "make reset            remove .venv and install again"
 
 $(VENV_PYTHON): requirements.txt pyproject.toml
-	$(PYTHON) -m venv .venv
+	$(PYTHON) -m venv ./.venv
 	$(VENV_PYTHON) -m pip install --upgrade pip
 	$(VENV_PYTHON) -m pip install -r requirements.txt
 	$(VENV_PYTHON) -c "import os; os.utime('$(VENV_PYTHON)')"

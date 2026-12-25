@@ -1,72 +1,48 @@
 # Copyright (c) 2026 DevKotX
 """Libraries"""
-import sys, time
-import getpass as gp
-import warnings as warn
+import time
+# Rich Modules
+from rich.console import Console as RichConsole
+from rich.markup import escape
+from rich.table import Table
 
 """Main Class"""
 class Console:
-    __COLORS = {
-        "red": "\033[31m",
-        "blue": "\033[34m",
-        "cyan": "\033[36m",
-        "green": "\033[32m",
-        "yellow": "\033[33m",
-        "black": "\033[30m",
-        "white": "\033[37m"
-    }
-    __RESET = "\033[0m"
+    out = RichConsole(highlight=False)
+    err = RichConsole(stderr=True, highlight=False)
+    
     @classmethod
-    def write(cls, *texts, timeout=0, delay=0, color=None, file=sys.stdout, end="\n"):
+    def write(cls, *texts, timeout=0, delay=0, color=None, markdown=False, end="\n"):
         time.sleep(timeout)
         for text in texts:
             for char in str(text):
-                file.write(cls.colorize(char, color))
-                file.flush()
+                cls.out.print(char, end="", style=color, markup=markdown, soft_wrap=True)
                 time.sleep(delay)
-        sys.stdout.write(end)
+        cls.out.print(end=end)
+    
     @classmethod
     def warn(cls, text):
-        warn.showwarning = cls.plain_warning
-        warn.warn(cls.colorize(text, "yellow"))
+        cls.err.print(text, style="yellow", markup=False, soft_wrap=True)
+    
     @classmethod
     def error(cls, text):
-        cls.write(text, color="red", file=sys.stderr)
+        cls.err.print(text, style="red", markup=False, soft_wrap=True)
+    
     @classmethod
-    def table(cls, tbl):
-        if not tbl: return
-        headers = list(dict.fromkeys(key for row in tbl for key in row.keys()))
-
-        widths = []
-        for h in headers:
-            values = [str(row.get(h) or "-") for row in tbl]
-            widths.append(max(len(str(h)), *(len(v) for v in values)) + 2)
-
-        def format_row(values):
-            return "| " + " | ".join(f"{val:<{w}}" for val, w in zip(values, widths)) + " |"
-
-        separator = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
-
-        cls.write(separator)
-        cls.write(format_row(headers))
-        cls.write(separator)
-
-        for row in tbl:
-            values = [str(row.get(h) or "-") for h in headers]
-            cls.write(format_row(row))
-        cls.write(separator)
+    def table(cls, rows, title=None):
+        if not rows: return
+            
+        headers = list(dict.fromkeys(key for row in rows for key in row))
+        table = Table(title=title)
+        
+        for header in headers:
+            table.add_column(str(header), overflow="fold")
+        for row in rows:
+            values = (row.get(h) for h in headers)
+            table.add_row(*("-" if v in (None, "") else escape(str(v)) for v in values))
+        cls.out.print(table)
+    
     @classmethod
-    def enter(cls, text, timeout=0, delay=0, color=None, passwd=False):
+    def enter(cls, text, timeout=0, delay=0, color=None, markdown=False, passwd=False):
         cls.write(text, timeout=timeout, delay=delay, color=color, end="")
-        if passwd: result = gp.getpass("")
-        else: result = input()
-        return result
-    @classmethod
-    def colorize(cls, text, color):
-        if color in cls.__COLORS:
-            return f"{cls.__COLORS[color]}{text}{cls.__RESET}"
-        return text
-    @staticmethod
-    def plain_warning(message, category, filename, lineno, file=None, line=None):
-        target = file if file is not None else __import__("sys").stderr
-        target.write(f"Warning: {message}\n")
+        return cls.out.input(password=passwd)

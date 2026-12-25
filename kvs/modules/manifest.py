@@ -48,3 +48,14 @@ class ProjectsList:
         row = cls.find(id)
         if row: cls.data.remove(row)
         return bool(row)
+"""Temp"""
+HEADS = {"krb": "RunBundle.ksm", "klb": "LibBundle.ksm"}
+
+def find_project(start=None):
+    """Return (root, type) of the project holding start, or (None, None)."""
+    start = Path(start or Path.cwd()).resolve()
+    for folder in (start, *start.parents):
+        for kind, head in HEADS.items():
+            if (folder / head).is_file():
+                return folder, kind
+    return None, None
