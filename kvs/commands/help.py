@@ -15,6 +15,9 @@ def main(args=None):
     Console.write("    - info:  Display project information")
     Console.write("    - into:  Enter the project environment")
     Console.write("    - build: Build the project to a bundle")
+    Console.write("    - rm-init:  Remove a project from the list (keeps files)")
+    Console.write("    - mv-init:  Move a project to other folder path")
+    Console.write("    - add-init: Add an existing project to the list")
     Console.write("    - list-bundles: List all the projects (bundles)")
 
     Console.write("")
@@ -37,7 +40,7 @@ def main(args=None):
     Console.write("    - task:    Run a project task")
     Console.write("    - link:    Link with other device using kdl link tool")
     Console.write("    - unlink:  Unlink with other device using kdl link tool")
-    Console.write("    - device:  List all the available devices")
+    Console.write("    - device:  List all the available devices using kdl link tool")
     Console.write("    - config:  Edit KvSide configuration file")
     Console.write("    - version: Show the current version of KvSide")
 

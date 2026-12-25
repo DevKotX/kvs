@@ -25,7 +25,7 @@ def main(args=None):
         Console.write("")
     if ProjectsList.data:
         projects = list(ProjectsList.data)
-        Console.table(projects)
+        Console.table(projects, title="Projects")
     else:
         Console.warn("kvs: There are no projects to display.")
     return 0

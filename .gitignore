@@ -5,6 +5,7 @@
 *.pyc
 
 # Environment Files
+**/kvs.egg-info/
 .environment
 **/.venv/
 
