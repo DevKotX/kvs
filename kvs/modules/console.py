@@ -22,7 +22,7 @@ class Console:
     
     @classmethod
     def warn(cls, text):
-        cls.err.print(f"Warning: {text}", style="yellow", markup=False, soft_wrap=True)
+        cls.err.print(text, style="yellow", markup=False, soft_wrap=True)
     
     @classmethod
     def error(cls, text):

@@ -12,7 +12,7 @@ def main(args=None):
     ProjectsList.load()
 
     project_id = Config.get("bundle", "last_project")
-    if project_id: last_project = ProjectsList.get(project_id)
+    if project_id: last_project = ProjectsList.get(int(project_id))
 
     Console.write("------------Projects List------------", color="cyan")
     Console.write("")
@@ -25,7 +25,7 @@ def main(args=None):
         Console.write("")
     if ProjectsList.data:
         projects = list(ProjectsList.data)
-        Console.table(projects, title="Projects")
+        Console.table(projects)
     else:
-        Console.warn("kvs: There are no projects to display.")
+        Console.warn("kvs: warning: There are no projects to display.")
     return 0
